@@ -14,7 +14,8 @@ mcp/         MCP server definitions and the auth methods they support
 recipes/     project templates: repository setup, checks, agents and skills to start with
 ```
 
-One folder per item, each with a manifest in the format the spec defines.
+One folder per item, each with a manifest in the format the spec defines:
+[`spec/README.md`](spec/README.md) (JSON Schemas in [`spec/schema/`](spec/schema)).
 
 ## Trust levels
 
@@ -32,8 +33,10 @@ decide whether to update or stay on your version.
 
 ## Contributing
 
-Open a pull request with your item. The contribution guide, the manifest spec and the CI checks are
-being written now; until they land, open an issue first.
+Open a pull request with your item. [`CONTRIBUTING.md`](CONTRIBUTING.md) covers the
+format, the checks (`pnpm validate`, `pnpm test`), review and the verified badge;
+[`spec/README.md`](spec/README.md) is the format itself. For an item that ships
+code, open an issue first.
 
 ## License
 

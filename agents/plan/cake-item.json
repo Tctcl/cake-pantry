@@ -1,0 +1,18 @@
+{
+  "spec": 1,
+  "kind": "agent",
+  "name": "plan",
+  "title": "Plan",
+  "version": "1.0.0",
+  "description": "Researches the code and writes a plan without changing anything. Read-only tools only.",
+  "author": { "name": "Cake", "url": "https://github.com/Tctcl" },
+  "license": "MIT",
+  "tags": ["planning", "read-only"],
+  "runsCode": false,
+  "agent": {
+    "instructions": "INSTRUCTIONS.md",
+    "description": "Read-only agent for research and plans; it cannot edit files or run commands.",
+    "thinkingHint": "high",
+    "tools": ["read", "grep", "glob", "ls"]
+  }
+}

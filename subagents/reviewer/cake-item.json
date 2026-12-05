@@ -1,0 +1,18 @@
+{
+  "spec": 1,
+  "kind": "subagent",
+  "name": "reviewer",
+  "title": "Reviewer",
+  "version": "1.0.0",
+  "description": "Reviews a change for correctness, regressions and missing tests, without editing it.",
+  "author": { "name": "Cake", "url": "https://github.com/Tctcl" },
+  "license": "MIT",
+  "tags": ["review"],
+  "runsCode": false,
+  "subagent": {
+    "instructions": "INSTRUCTIONS.md",
+    "description": "Delegated code review. Give it the change to review and the intent behind it.",
+    "thinkingHint": "high",
+    "tools": ["read", "grep", "glob", "ls"]
+  }
+}

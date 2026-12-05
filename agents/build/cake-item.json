@@ -1,0 +1,18 @@
+{
+  "spec": 1,
+  "kind": "agent",
+  "name": "build",
+  "title": "Build",
+  "version": "1.0.0",
+  "description": "Implements changes in the project: reads the code, edits files and runs the checks.",
+  "author": { "name": "Cake", "url": "https://github.com/Tctcl" },
+  "license": "MIT",
+  "tags": ["coding", "default"],
+  "runsCode": false,
+  "agent": {
+    "instructions": "INSTRUCTIONS.md",
+    "description": "Default agent for implementing a change end to end.",
+    "thinkingHint": "medium",
+    "tools": "all"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "spec": 1,
+  "kind": "mcp",
+  "name": "github",
+  "title": "GitHub",
+  "version": "1.0.0",
+  "description": "GitHub's remote MCP server: repositories, issues, pull requests and code search.",
+  "author": { "name": "Cake", "url": "https://github.com/Tctcl" },
+  "license": "MIT",
+  "tags": ["git", "issues", "pull-requests"],
+  "runsCode": false,
+  "mcp": {
+    "transport": "http",
+    "url": "https://api.githubcopilot.com/mcp/",
+    "args": [],
+    "env": [],
+    "auth": ["oauth", "bearer"]
+  }
+}

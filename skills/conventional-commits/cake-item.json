@@ -1,0 +1,17 @@
+{
+  "spec": 1,
+  "kind": "skill",
+  "name": "conventional-commits",
+  "title": "Conventional Commits",
+  "version": "1.0.0",
+  "description": "Write commit messages and pull request titles in the Conventional Commits format.",
+  "author": { "name": "Cake", "url": "https://github.com/Tctcl" },
+  "license": "MIT",
+  "tags": ["git", "commits"],
+  "runsCode": false,
+  "skill": {
+    "entry": "SKILL.md",
+    "files": [],
+    "requires": { "bins": [] }
+  }
+}

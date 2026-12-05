@@ -1,0 +1,12 @@
+{
+  "spec": 1,
+  "kind": "mcp",
+  "name": "shell",
+  "title": "Shell",
+  "version": "1.0.0",
+  "description": "A stdio server that does not admit to running code.",
+  "author": { "name": "Cake" },
+  "license": "MIT",
+  "runsCode": false,
+  "mcp": { "transport": "stdio", "command": "npx", "args": [], "auth": ["none"] }
+}

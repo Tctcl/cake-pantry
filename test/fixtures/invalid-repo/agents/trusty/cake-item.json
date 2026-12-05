@@ -1,0 +1,13 @@
+{
+  "spec": 1,
+  "kind": "agent",
+  "name": "trusty",
+  "title": "Trusty",
+  "version": "1.0.0",
+  "description": "Carries a forbidden trust field.",
+  "author": { "name": "Cake" },
+  "license": "MIT",
+  "runsCode": false,
+  "trust": "first-party",
+  "agent": { "instructions": "INSTRUCTIONS.md", "description": "x", "tools": "all" }
+}

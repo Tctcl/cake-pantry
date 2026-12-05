@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Tctcl/cake-pantry/spec/schema/skill.json",
+  "title": "Cake skill manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec",
+    "kind",
+    "name",
+    "title",
+    "version",
+    "description",
+    "author",
+    "license",
+    "runsCode",
+    "skill"
+  ],
+  "properties": {
+    "spec": { "const": 1 },
+    "kind": { "const": "skill" },
+    "name": { "$ref": "#/$defs/name" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "version": { "$ref": "#/$defs/version" },
+    "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "author": { "$ref": "#/$defs/author" },
+    "license": { "$ref": "#/$defs/license" },
+    "tags": { "$ref": "#/$defs/tags" },
+    "runsCode": { "type": "boolean" },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entry", "files", "requires"],
+      "properties": {
+        "entry": { "$ref": "#/$defs/relativeFile" },
+        "files": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/relativeFile" },
+          "uniqueItems": true
+        },
+        "requires": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bins"],
+          "properties": {
+            "bins": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^[A-Za-z0-9._+-]+$" },
+              "uniqueItems": true
+            },
+            "os": {
+              "type": "array",
+              "items": { "enum": ["linux", "darwin", "win32"] },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "license": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.+-]+$"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+      "uniqueItems": true
+    },
+    "relativeFile": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$"
+    }
+  }
+}

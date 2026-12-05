@@ -1,0 +1,12 @@
+{
+  "spec": 1,
+  "kind": "agent",
+  "name": "Bad",
+  "title": "Bad",
+  "version": "1.0.0",
+  "description": "Folder name is not a slug.",
+  "author": { "name": "Cake" },
+  "license": "MIT",
+  "runsCode": false,
+  "agent": { "instructions": "INSTRUCTIONS.md", "description": "x", "tools": "all" }
+}

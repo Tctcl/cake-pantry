@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Tctcl/cake-pantry/spec/schema/recipe.json",
+  "title": "Cake recipe manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec",
+    "kind",
+    "name",
+    "title",
+    "version",
+    "description",
+    "author",
+    "license",
+    "runsCode",
+    "recipe"
+  ],
+  "properties": {
+    "spec": { "const": 1 },
+    "kind": { "const": "recipe" },
+    "name": { "$ref": "#/$defs/name" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "version": { "$ref": "#/$defs/version" },
+    "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "author": { "$ref": "#/$defs/author" },
+    "license": { "$ref": "#/$defs/license" },
+    "tags": { "$ref": "#/$defs/tags" },
+    "runsCode": { "type": "boolean" },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agents", "skills", "mcp", "checks", "setup"],
+      "properties": {
+        "agents": { "$ref": "#/$defs/names" },
+        "skills": { "$ref": "#/$defs/names" },
+        "mcp": { "$ref": "#/$defs/names" },
+        "checks": { "$ref": "#/$defs/commands" },
+        "setup": { "$ref": "#/$defs/commands" }
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "license": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.+-]+$"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+      "uniqueItems": true
+    },
+    "names": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,62}$" },
+      "uniqueItems": true
+    },
+    "commands": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    }
+  }
+}

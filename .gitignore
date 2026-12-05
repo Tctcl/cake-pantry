@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+# The secret-scan test needs a fixture .env file in the tree.
+!test/fixtures/**/.env
+index.json
+.DS_Store

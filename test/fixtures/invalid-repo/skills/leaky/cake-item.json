@@ -1,0 +1,12 @@
+{
+  "spec": 1,
+  "kind": "skill",
+  "name": "leaky",
+  "title": "Leaky",
+  "version": "1.0.0",
+  "description": "Contains a token and an environment file.",
+  "author": { "name": "Cake" },
+  "license": "MIT",
+  "runsCode": false,
+  "skill": { "entry": "SKILL.md", "files": [], "requires": { "bins": [] } }
+}

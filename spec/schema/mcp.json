@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Tctcl/cake-pantry/spec/schema/mcp.json",
+  "title": "Cake MCP server manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec",
+    "kind",
+    "name",
+    "title",
+    "version",
+    "description",
+    "author",
+    "license",
+    "runsCode",
+    "mcp"
+  ],
+  "properties": {
+    "spec": { "const": 1 },
+    "kind": { "const": "mcp" },
+    "name": { "$ref": "#/$defs/name" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "version": { "$ref": "#/$defs/version" },
+    "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "author": { "$ref": "#/$defs/author" },
+    "license": { "$ref": "#/$defs/license" },
+    "tags": { "$ref": "#/$defs/tags" },
+    "runsCode": { "type": "boolean" },
+    "mcp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["transport", "auth"],
+      "properties": {
+        "transport": { "enum": ["http", "stdio"] },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "command": { "type": "string", "minLength": 1 },
+        "args": { "type": "array", "items": { "type": "string" } },
+        "env": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "description", "secret"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+              "description": { "type": "string", "minLength": 1 },
+              "secret": { "type": "boolean" }
+            }
+          }
+        },
+        "auth": {
+          "type": "array",
+          "items": { "enum": ["none", "bearer", "oauth"] },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "license": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.+-]+$"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+      "uniqueItems": true
+    }
+  }
+}

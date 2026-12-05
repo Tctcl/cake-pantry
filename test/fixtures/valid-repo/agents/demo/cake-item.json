@@ -1,0 +1,16 @@
+{
+  "spec": 1,
+  "kind": "agent",
+  "name": "demo",
+  "title": "Demo",
+  "version": "1.0.0",
+  "description": "A fixture agent.",
+  "author": { "name": "Cake" },
+  "license": "MIT",
+  "runsCode": false,
+  "agent": {
+    "instructions": "INSTRUCTIONS.md",
+    "description": "Fixture agent.",
+    "tools": ["read"]
+  }
+}

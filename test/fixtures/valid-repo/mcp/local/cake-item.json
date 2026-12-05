@@ -1,0 +1,17 @@
+{
+  "spec": 1,
+  "kind": "mcp",
+  "name": "local",
+  "title": "Local",
+  "version": "1.0.0",
+  "description": "A fixture stdio MCP server.",
+  "author": { "name": "Cake" },
+  "license": "MIT",
+  "runsCode": true,
+  "mcp": {
+    "transport": "stdio",
+    "command": "npx",
+    "args": ["-y", "example-mcp"],
+    "auth": ["none"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "spec": 1,
+  "kind": "agent",
+  "name": "broken",
+  "title": "Broken",
+  "version": "1.0.0",
+  "author": { "name": "Cake" },
+  "license": "MIT",
+  "runsCode": false,
+  "agent": { "instructions": "INSTRUCTIONS.md", "description": "x", "tools": "all" }
+}

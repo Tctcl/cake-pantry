@@ -1,0 +1,33 @@
+{
+  "name": "cake-pantry",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Cake library: agents, sub agents, skills, MCP servers and recipes.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tctcl/cake-pantry.git"
+  },
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": "26.13.1",
+    "pnpm": "12.16.1"
+  },
+  "scripts": {
+    "validate": "node src/cli/validate.ts",
+    "index": "node src/cli/index.ts",
+    "tags": "node src/cli/tags.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

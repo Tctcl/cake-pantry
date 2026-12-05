@@ -1,0 +1,16 @@
+{
+  "spec": 1,
+  "kind": "skill",
+  "name": "plain",
+  "title": "Plain",
+  "version": "1.2.3",
+  "description": "A fixture skill without scripts.",
+  "author": { "name": "Cake" },
+  "license": "MIT",
+  "runsCode": false,
+  "skill": {
+    "entry": "SKILL.md",
+    "files": [],
+    "requires": { "bins": [] }
+  }
+}

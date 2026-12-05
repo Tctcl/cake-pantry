@@ -1,0 +1,12 @@
+{
+  "spec": 1,
+  "kind": "skill",
+  "name": "extra",
+  "title": "Extra",
+  "version": "1.0.0",
+  "description": "Ships an unlisted script and claims it runs no code.",
+  "author": { "name": "Cake" },
+  "license": "MIT",
+  "runsCode": false,
+  "skill": { "entry": "SKILL.md", "files": ["missing.md"], "requires": { "bins": [] } }
+}

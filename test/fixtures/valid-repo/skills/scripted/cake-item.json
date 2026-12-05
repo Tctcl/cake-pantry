@@ -1,0 +1,16 @@
+{
+  "spec": 1,
+  "kind": "skill",
+  "name": "scripted",
+  "title": "Scripted",
+  "version": "0.1.0",
+  "description": "A fixture skill with a script.",
+  "author": { "name": "Cake" },
+  "license": "MIT",
+  "runsCode": true,
+  "skill": {
+    "entry": "SKILL.md",
+    "files": ["scripts/run.sh"],
+    "requires": { "bins": ["bash"] }
+  }
+}

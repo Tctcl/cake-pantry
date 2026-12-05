@@ -1,0 +1,16 @@
+{
+  "spec": 1,
+  "kind": "mcp",
+  "name": "remote",
+  "title": "Remote",
+  "version": "1.0.0",
+  "description": "A fixture http MCP server.",
+  "author": { "name": "Cake" },
+  "license": "MIT",
+  "runsCode": false,
+  "mcp": {
+    "transport": "http",
+    "url": "https://example.com/mcp",
+    "auth": ["oauth", "bearer"]
+  }
+}

@@ -73,9 +73,11 @@ export function buildIndex(input: BuildIndexInput): PantryIndex {
       );
     }
 
-    const verifiedVersions = new Set(verified[item.path] ?? []);
+    // trust.json names an item `<kind>/<name>` (spec v1), which is not its folder: `agent/build` lives in `agents/build`.
+    const trustKey = `${item.kind}/${item.name}`;
+    const verifiedVersions = new Set(verified[trustKey] ?? []);
     let trust: TrustLevel = 'community';
-    if (firstParty.has(item.path)) trust = 'first-party';
+    if (firstParty.has(trustKey)) trust = 'first-party';
     else if (verifiedVersions.has(latest.version)) trust = 'verified';
 
     return {

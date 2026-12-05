@@ -1,0 +1,3 @@
+# Trust levels and the automation that publishes them are maintainer-only.
+/trust.json   @Tctcl
+/.github/     @Tctcl

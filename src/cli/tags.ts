@@ -1,5 +1,5 @@
 import { discoverItems } from '../discover.ts';
-import { listTags, parseItemTag } from '../git.ts';
+import { itemTag, listTags, parseItemTag } from '../git.ts';
 
 /**
  * Prints the `<kind>/<name>@<version>` tags that exist as a manifest version but
@@ -19,7 +19,7 @@ if (discovery.problems.length > 0) {
   process.exitCode = 1;
 } else {
   for (const item of discovery.items) {
-    const tag = `${item.path}@${String(item.manifest.version)}`;
-    if (!tagged.has(tag)) console.log(tag);
+    const version = String(item.manifest.version);
+    if (!tagged.has(`${item.path}@${version}`)) console.log(itemTag(item.kind, item.name, version));
   }
 }

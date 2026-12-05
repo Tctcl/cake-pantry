@@ -32,11 +32,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for tag in $(pnpm tags); do
+          tags=$(node src/cli/tags.ts)
+          for tag in $tags; do
             echo "tagging $tag"
             git tag "$tag"
-            git push origin "$tag"
           done
+          # One push for every new tag: pushing them one by one raced GitHub and was refused with "missing necessary objects".
+          if [ -n "$tags" ]; then git push origin $tags; fi
 
       - run: pnpm index
 

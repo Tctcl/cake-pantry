@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { discoverItems } from './discover.ts';
 import { walkFiles } from './fs-utils.ts';
-import { filesAtCommit, git, headCommit, itemAtCommit, listTags, parseItemTag, readAtCommit, sha256 } from './git.ts';
+import { filesAtCommit, git, headCommit, itemAtCommit, itemTag, listTags, parseItemTag, readAtCommit, sha256 } from './git.ts';
 import { buildIndex } from './index-build.ts';
 import type { CollectedVersion, PantryIndex, TrustFile } from './index-build.ts';
 
@@ -58,14 +58,12 @@ export function buildRepoIndex(root: string, now = new Date()): IndexBuildResult
 
     const version = item.manifest.version;
     if (!seenVersions.has(version)) {
-      if (!process.env['CI']) untagged.push(`${item.path}@${version}`);
+      if (!process.env['CI']) untagged.push(itemTag(item.kind, item.name, version));
       versions.push({
         version,
         commit,
         manifest: item.manifest,
-        files: walkFiles(item.dir)
-          .filter((file) => !['cake-item.json', 'README.md', 'CHANGELOG.md'].includes(file))
-          .map((file) => ({
+        files: walkFiles(item.dir).map((file) => ({
             path: file,
             sha256: sha256(readFileSync(join(item.dir, file))),
           })),

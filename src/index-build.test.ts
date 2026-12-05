@@ -56,7 +56,7 @@ describe('buildIndex', () => {
     const index = buildIndex({
       items: [item('skills/demo', 'demo')],
       versionsByPath: new Map([['skills/demo', [version('1.0.0', 'Demo')]]]),
-      trust: { 'first-party': ['skills/demo'] },
+      trust: { 'first-party': ['skill/demo'] },
       generatedAt: '2026-01-01T00:00:00.000Z',
       commit: 'head',
     });
@@ -69,7 +69,7 @@ describe('buildIndex', () => {
       versionsByPath: new Map([
         ['skills/demo', [version('1.0.0', 'Reviewed'), version('1.1.0', 'New')]],
       ]),
-      trust: { verified: { 'skills/demo': ['1.0.0'] } },
+      trust: { verified: { 'skill/demo': ['1.0.0'] } },
       generatedAt: '2026-01-01T00:00:00.000Z',
       commit: 'head',
     });

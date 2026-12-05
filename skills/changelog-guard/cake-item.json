@@ -1,0 +1,17 @@
+{
+  "spec": 1,
+  "kind": "skill",
+  "name": "changelog-guard",
+  "title": "Changelog Guard",
+  "version": "1.0.0",
+  "description": "Checks that an item's CHANGELOG.md has a section for its manifest version.",
+  "author": { "name": "Cake", "url": "https://github.com/Tctcl" },
+  "license": "MIT",
+  "tags": ["release", "changelog"],
+  "runsCode": true,
+  "skill": {
+    "entry": "SKILL.md",
+    "files": ["scripts/check-changelog.mjs"],
+    "requires": { "bins": ["node"] }
+  }
+}

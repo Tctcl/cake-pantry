@@ -1,0 +1,12 @@
+{
+  "first-party": [
+    "agent/build",
+    "agent/plan",
+    "agent/general",
+    "subagent/reviewer",
+    "skill/conventional-commits",
+    "skill/changelog-guard",
+    "mcp/github"
+  ],
+  "verified": {}
+}

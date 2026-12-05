@@ -1,0 +1,18 @@
+{
+  "spec": 1,
+  "kind": "agent",
+  "name": "general",
+  "title": "General",
+  "version": "1.0.0",
+  "description": "An unopinionated general-purpose agent for questions, small tasks and delegation.",
+  "author": { "name": "Cake", "url": "https://github.com/Tctcl" },
+  "license": "MIT",
+  "tags": ["general"],
+  "runsCode": false,
+  "agent": {
+    "instructions": "INSTRUCTIONS.md",
+    "description": "General-purpose agent for work that is not a full implementation.",
+    "thinkingHint": "medium",
+    "tools": "all"
+  }
+}
